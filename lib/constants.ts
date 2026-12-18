@@ -154,7 +154,7 @@ export type Project = {
 	title: string;
 	preview_description: string;
 	description: string;
-	images: { src: string; caption: string }[] | string;
+	images: { src: string; caption: string; fullSrc?: string; results?: { phase: string; deformation: string; stress: string } }[] | string;
 	tags: string[];
 };
 
@@ -170,9 +170,9 @@ export const projects: Project[] = [
 			{ src: '/images/projects/ankle/cad.webp', caption: '<b>Exoskeleton CAD Assembly</b>\n\nThe cuff slides along the slotted linkage and locks in place with screws. The side view shows how the foot rests above the curved rocker plate.' },
 			{ src: '/images/projects/ankle/simulink.webp', caption: '<b>Simulink Torque Controller</b>\n\nThe controller uses thigh angle and angular velocity to estimate gait phase. It selects a reference torque from the inverse dynamics model and uses simulated motor current to estimate the torque delivered.\n\n<a class="underline" href="/images/projects/ankle/simulink.webp" target="_blank" rel="noopener noreferrer">Open full-resolution diagram</a>' },
 			{ src: '/images/projects/ankle/tracking.webp', caption: '<b>Torque Tracking at Different Walking Speeds</b>\n\nThe simulated gait sequence includes two stops and a restart. RMS torque error was 11.237 N·m, or 6.1% of peak reference torque.' },
-			{ src: '/images/projects/ankle/heel-strike.webp', caption: '<b>ANSYS FEA – Heel Strike</b>\n\nMaximum deformation reached 23.42 mm at heel strike, the largest displacement of the three simulated load cases.' },
-			{ src: '/images/projects/ankle/midstance.webp', caption: '<b>ANSYS FEA – Midstance</b>\n\nWith the rocker supporting the load at midstance, the revised assembly showed 21.32 mm of maximum deformation.' },
-			{ src: '/images/projects/ankle/toe-off.webp', caption: '<b>ANSYS FEA – Toe-Off</b>\n\nMaximum deformation fell to 19.50 mm at toe-off. Peak von Mises stress reached 449.9 MPa, the highest of the three cases and a priority for further design review.' },
+			{ src: '/images/projects/ankle/heel-strike.webp', fullSrc: '/images/projects/ankle/heel-strike-4k.webp', results: { phase: 'Heel strike', deformation: '23.42 mm', stress: '317.9 MPa' }, caption: '<b>ANSYS FEA – Heel Strike</b>\n\nMaximum deformation reached 23.42 mm at heel strike, the largest displacement of the three simulated load cases.' },
+			{ src: '/images/projects/ankle/midstance.webp', fullSrc: '/images/projects/ankle/midstance-4k.webp', results: { phase: 'Midstance', deformation: '21.32 mm', stress: '305.0 MPa' }, caption: '<b>ANSYS FEA – Midstance</b>\n\nWith the rocker supporting the load at midstance, the revised assembly showed 21.32 mm of maximum deformation.' },
+			{ src: '/images/projects/ankle/toe-off.webp', fullSrc: '/images/projects/ankle/toe-off-4k.webp', results: { phase: 'Toe-off', deformation: '19.50 mm', stress: '449.9 MPa' }, caption: '<b>ANSYS FEA – Toe-Off</b>\n\nMaximum deformation fell to 19.50 mm at toe-off. Peak von Mises stress reached 449.9 MPa, the highest of the three cases and a priority for further design review.' },
 		],
 		tags: ['CAD', 'MATLAB', 'Simulink', 'PI Control', 'ANSYS Mechanical']
 	},

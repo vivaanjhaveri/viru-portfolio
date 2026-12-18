@@ -134,28 +134,39 @@ function ProjectCard({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8 }}
-              className="absolute inset-0"
+              className="absolute inset-0 flex [container-type:inline-size]"
             >
-              <Image
-                src={current?.src}
-                alt={`${project.title} - ${currentImage + 1}`}
-                fill
-                onClick={() => setShowModal(true)}
-                className="object-contain object-center transition-all duration-500 cursor-pointer"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              />
+              <div className="relative min-w-0 flex-1">
+                <Image
+                  src={current?.fullSrc ?? current?.src}
+                  alt={`${project.title} - ${currentImage + 1}`}
+                  fill
+                  onClick={() => setShowModal(true)}
+                  className="object-contain object-center transition-all duration-500 cursor-pointer"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                />
+              </div>
+              {current?.results && (
+                <button onClick={() => setShowModal(true)} className="w-[32.5%] bg-zinc-950 pl-[2cqw] text-left text-white leading-tight">
+                  <span className="block text-[3.7cqw] font-semibold text-teal-300">{current.results.phase}</span>
+                  <span className="mt-[3cqw] block text-[2.5cqw] text-zinc-300">Max. deformation</span>
+                  <span className="text-[3.4cqw] font-semibold">{current.results.deformation}</span>
+                  <span className="mt-[3cqw] block text-[2.5cqw] text-zinc-300">Peak stress</span>
+                  <span className="text-[3.4cqw] font-semibold">{current.results.stress}</span>
+                </button>
+              )}
             </motion.div>
 
             <button
               onClick={prevImage}
-              className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full z-10"
+              className={`absolute left-2 ${current?.results ? "bottom-2" : "top-1/2 -translate-y-1/2"} bg-black/50 hover:bg-black/70 text-white p-2 rounded-full z-10`}
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
 
             <button
               onClick={nextImage}
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full z-10"
+              className={`absolute right-2 ${current?.results ? "bottom-2" : "top-1/2 -translate-y-1/2"} bg-black/50 hover:bg-black/70 text-white p-2 rounded-full z-10`}
             >
               <ArrowRight className="w-4 h-4" />
             </button>
@@ -201,7 +212,7 @@ function ProjectCard({
           <div className="relative bg-background rounded-lg max-w-6xl w-full h-[85dvh] flex flex-col md:flex-row overflow-hidden">
             <div className="relative min-h-0 min-w-0 flex-1">
               <Image
-                src={project.images[currentImage].src}
+                src={current.fullSrc ?? current.src}
                 alt={`Modal view - ${currentImage + 1}`}
                 fill
                 className="object-contain object-center"
@@ -209,13 +220,13 @@ function ProjectCard({
 
               <button
                 onClick={prevImage}
-                className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full z-10"
+                className={`absolute left-2 ${current.fullSrc ? "bottom-2" : "top-1/2 -translate-y-1/2"} bg-black/60 hover:bg-black/80 text-white p-2 rounded-full z-10`}
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={nextImage}
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full z-10"
+                className={`absolute right-2 ${current.fullSrc ? "bottom-2" : "top-1/2 -translate-y-1/2"} bg-black/60 hover:bg-black/80 text-white p-2 rounded-full z-10`}
               >
                 <ArrowRight className="w-5 h-5" />
               </button>
@@ -230,6 +241,9 @@ function ProjectCard({
                     'No caption provided.',
                 }}
               />
+              {current.fullSrc && (
+                <a className="mt-4 inline-block underline" href={current.fullSrc} target="_blank" rel="noopener noreferrer">Open 4K image</a>
+              )}
             </div>
 
             <button
