@@ -4,8 +4,9 @@ import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ExternalLink, X, FileDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X, FileDown } from 'lucide-react';
 
+import { YouTubeWordmark } from '@/components/youtube-wordmark';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
@@ -201,9 +202,15 @@ function ProjectCard({
 
           <div className="flex gap-4">
             {project.live && (
-              <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm hover:text-primary">
-                Watch simulation on YouTube
-                <ExternalLink className="w-5 h-5 hover:text-primary" />
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Watch the video demo on YouTube"
+                className="inline-flex min-h-[44px] text-balance items-center gap-2 rounded-lg border bg-background/40 px-3 py-2 text-sm font-medium transition-colors hover:border-primary/50 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Watch the video demo on
+                <YouTubeWordmark />
               </a>
             )}
           </div>
