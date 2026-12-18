@@ -156,7 +156,7 @@ export type Project = {
 	preview_description: string;
 	description: string;
 	images: { src: string; caption: string; fullSrc?: string; results?: { phase: string; deformation: string; stress: string } }[] | string;
-	tags: string[];
+	tags: Record<string, string[]>;
 };
 
 export const projects: Project[] = [
@@ -176,7 +176,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/ankle/midstance.webp', fullSrc: '/images/projects/ankle/midstance-4k.webp', results: { phase: 'Midstance', deformation: '21.32 mm', stress: '305.0 MPa' }, caption: '<b>ANSYS FEA – Midstance</b>\n\nWith the rocker supporting the load at midstance, the revised assembly showed 21.32 mm of maximum deformation.' },
 			{ src: '/images/projects/ankle/toe-off.webp', fullSrc: '/images/projects/ankle/toe-off-4k.webp', results: { phase: 'Toe-off', deformation: '19.50 mm', stress: '449.9 MPa' }, caption: '<b>ANSYS FEA – Toe-Off</b>\n\nMaximum deformation fell to 19.50 mm at toe-off. Peak von Mises stress reached 449.9 MPa, the highest of the three cases and a priority for further design review.' },
 		],
-		tags: ['SolidWorks', 'MATLAB', 'Simulink', 'PI Control', 'ANSYS Mechanical']
+		tags: {
+			'Design & analysis': ['SolidWorks', 'Ansys Mechanical', 'Finite Element Analysis'],
+			'Controls': ['MATLAB', 'Simulink', 'PI Control', 'Inverse Dynamics'],
+		},
 	},
 	{
 		id: 'catch-me-if-you-can',
@@ -195,7 +198,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/catch/forecast.webp', caption: '<b>Interception With and Without Forecasting</b>\n\nChasing the current position lets the target escape. Forecasting its motion lets the interceptor cut it off in 3.8 seconds.' },
 			{ src: '/images/projects/catch/learning.webp', caption: '<b>Learning the Opponent’s Behaviour</b>\n\nA fixed model underestimates the target’s speed. Selecting the model with the smallest recent prediction errors leads to capture in 4.0 seconds.' },
 		],
-		tags: ['Python', 'MuJoCo', 'Model Predictive Control', 'Game Theory', 'Kalman Filtering']
+		tags: {
+			'Simulation': ['Python', 'MuJoCo'],
+			'Control & estimation': ['Model Predictive Control', 'Kalman Filtering', 'Game Theory'],
+		},
 	},
 	{
 		id: 'formula-e-space-frame',
@@ -213,7 +219,10 @@ export const projects: Project[] = [
 
 			
 		],
-		tags: ['SolidWorks', 'Ansys Mechanical', 'Design For Manufacturing & Assembly', 'Finite Element Analysis']
+		tags: {
+			'Design & manufacturing': ['SolidWorks', 'Design For Manufacturing & Assembly'],
+			'Structural analysis': ['Ansys Mechanical', 'Finite Element Analysis'],
+		},
 	},
 	{
 		id: 'battery-enclosure-structural-analysis',
@@ -229,7 +238,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/fea/moredeflection.png', caption: '<b>Additional Angles</b>' },
 			
 		],
-		tags: ['SolidWorks', 'Ansys Mechanical', 'Static Structural Analysis', 'Finite Element Analysis', 'Computer-Aided Engineering'],
+		tags: {
+			'Design & engineering': ['SolidWorks', 'Computer-Aided Engineering'],
+			'Structural analysis': ['Ansys Mechanical', 'Static Structural Analysis', 'Finite Element Analysis'],
+		},
 	},
 	{
 		id: 'datacenter-airflow-thermal-analysis',
@@ -245,7 +257,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/cfd/cabinet.png', caption: '<b>Close-up of Server Cabinet</b>\n\nDesigned on SolidWorks.' },
 
 		],
-		tags: ['SolidWorks', 'Ansys Fluent', 'Computational Fluid Dynamics', 'Heat Transfer', 'Computer-Aided Engineering'],
+		tags: {
+			'Design & engineering': ['SolidWorks', 'Computer-Aided Engineering'],
+			'Thermal analysis': ['Ansys Fluent', 'Computational Fluid Dynamics', 'Heat Transfer'],
+		},
 	},
 	{
 		id: 'autonomous-solar-panel-cleaning-robot',
@@ -261,7 +276,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/robot/circuit.png', caption: '<b>Circuit Wiring Diagram</b>\n\nDifferent voltage environments were needed for each system to ensure safe operation.\n\n24V: Drum and Rail Motors,\n\n12V: Locomotion Motors and Soap Pumps,\n\n5V: Teensy,\n\n3.3V: ESP' },
 			{ src: '/images/projects/robot/io-4k.webp', caption: '<b>I/O Diagram</b>\n\nIllustration of the ESP32 connections to the drivetrain, pump and roller circuits.' },
 		],
-		tags: ['SolidWorks', 'Fusion 360', 'Machine Design', 'CNC Milling', '3D Printing', 'ESP32', 'Teensy', 'Embedded Systems', 'C++', 'Soldering', 'Circuit Design'],
+		tags: {
+			'Design & fabrication': ['SolidWorks', 'Fusion 360', 'Machine Design', 'CNC Milling', '3D Printing'],
+			'Embedded electronics': ['ESP32', 'Teensy', 'C++', 'Embedded Systems', 'Circuit Design', 'Soldering'],
+		},
 	},
 	{
 		id: 'datacenter-human-machine-interface',
@@ -276,7 +294,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/datacentre/mc.png', caption: '<b>Main Control Page</b>\n\nThis page allows a user to toggle On/Off states of key HVAC machines within the Datacenter.' },
 			{ src: '/images/projects/datacentre/artd.png', caption: '<b>Automatic Real Time Control System</b>\n\nIncludes all relevant boolean statuses.\n\nAdditionally Aisle Temperatures and Pressures are displayed.\n\nFan speeds are also visible.' },
 		],
-		tags: ['Beckhoff TwinCAT 3', 'C++', 'HTML5', 'JavaScript'],
+		tags: {
+			'Automation': ['Beckhoff TwinCAT 3', 'C++'],
+			'Web interface': ['HTML5', 'JavaScript'],
+		},
 	},
 	{
 		id: 'arduino-robot-muscle',
@@ -289,7 +310,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/arm/base-4k.webp', caption: '<b>Base Joint Exploded View</b>' },
 			{ src: '/images/projects/arm/mcd-4k.webp', caption: '<b>Main Wiring Diagram</b>\n\nIllustrates Master-Slave configuration.\n\nPotentiometers send signals to Arduino which then send PWM signals to high torque Servo motors.' },
 		],
-		tags: ['SolidWorks', 'Embedded Systems / C++', 'Soldering', 'MATLAB', '3D Printing', 'Circuit Design', 'Laser Cutting', 'Woodworking'],
+		tags: {
+			'Design & fabrication': ['SolidWorks', '3D Printing', 'Laser Cutting', 'Woodworking'],
+			'Embedded systems': ['Arduino', 'C++', 'MATLAB', 'Embedded Systems', 'Circuit Design', 'Soldering'],
+		},
 	},
 	{
 		id: 'building-energy-modelling',
@@ -302,7 +326,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/bem/dclm.png', caption: '<b>Datacenter Layout Model</b>\n\nIncludes dimensioned aisles for sever racks.' },
 			{ src: '/images/projects/bem/hvac.png', caption: '<b>Datacenter HVAC Flow Loop</b>' },
 		],
-		tags: ['OpenStudio', 'Building Energy Modelling', 'HVAC Loop Setpoint Optimisation'],
+		tags: {
+			'Energy simulation': ['OpenStudio', 'Building Energy Modelling'],
+			'Controls': ['HVAC Loop Setpoint Optimisation'],
+		},
 	},
 	{
 		id: 'floor-plan-bim',
@@ -316,7 +343,10 @@ export const projects: Project[] = [
 			{ src: '/images/projects/dim/2d.png', caption: '<b>AutoCAD 2D Floor Plan Layout</b>\n\nDesigned and drafted a construction-ready floor plan using AutoCAD, showcasing precise room layouts, structural gridlines, and functional zoning.\n\nOrganized elements with a structured layer system and applied industry-standard hatches and lineweights for clear, professional documentation.\n\nEnsured seamless readability for construction teams through clean annotations and architectural conventions.' },
 			{ src: '/images/projects/dim/floor2.png', caption: '<b>2nd Floor View</b>\n\nVisualized a complete two-storey residential structure with integrated balconies, curtain walls, and roofing, emphasizing exterior composition and architectural massing in Revit.' },
 		],
-		tags: ['AutoCAD', 'Revit', 'Building Information Modelling' , '2D Drafting','Floor Plan Design'],
+		tags: {
+			'Drafting': ['AutoCAD', '2D Drafting', 'Floor Plan Design'],
+			'Building modelling': ['Revit', 'Building Information Modelling'],
+		},
 	},
 ];
 

@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { ProjectSkills, IconCredits } from '@/components/skill-list';
 import { Card, CardContent } from '@/components/ui/card';
 import { SectionHeader } from '@/components/ui/section-header';
 import { projects } from '@/lib/constants';
@@ -63,19 +63,14 @@ export function ProjectsPreview() {
 										  <p className="mb-3 text-sm font-medium">UC Berkeley · {project.course}</p>
 										)}
 										<p className="text-muted-foreground mb-4">{project.preview_description}</p>
-										<div className="flex flex-wrap gap-2">
-											{project.tags.map((tag, tagIndex) => (
-												<Badge key={tagIndex} variant="secondary">
-													{tag}
-												</Badge>
-											))}
-										</div>
+										<ProjectSkills groups={project.tags} />
 									</CardContent>
 								</Card>
 							</motion.div>
 						);
 					})}
 				</motion.div>
+				<IconCredits />
 
 				<div className="flex justify-center mt-10">
 					<Button asChild>

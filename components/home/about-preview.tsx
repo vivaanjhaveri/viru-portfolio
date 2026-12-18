@@ -12,7 +12,7 @@ import { fadeIn } from '@/lib/motion';
 
 export function AboutPreview() {
 	return (
-		<section className="py-16 md:py-24">
+		<section className="overflow-x-clip py-16 md:py-24">
 			<div className="container px-4">
 				<SectionHeader title="About Me" />
 

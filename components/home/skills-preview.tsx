@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { SectionHeader } from '@/components/ui/section-header';
+import { SkillList } from '@/components/skill-list';
 import { skills } from '@/lib/constants';
 import { staggerContainer, fadeIn } from '@/lib/motion';
 
@@ -59,11 +60,7 @@ export function SkillsPreview() {
 						<Card>
 							<CardContent className="p-6">
 								<h3 className="text-xl font-bold mb-4">Software Proficiency</h3>
-								<ul className="list-disc list-inside text-muted-foreground space-y-2">
-									{topSoftwareSkills.map((skill, index) => (
-										<li key={index}>{skill.name}</li>
-									))}
-								</ul>
+								<SkillList names={topSoftwareSkills.map(skill => skill.name)} />
 							</CardContent>
 						</Card>
 					</motion.div>

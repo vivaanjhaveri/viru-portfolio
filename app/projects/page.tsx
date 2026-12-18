@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, X, FileDown } from 'lucide-react';
 
 import { YouTubeWordmark } from '@/components/youtube-wordmark';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { ProjectSkills, IconCredits } from '@/components/skill-list';
 import { Card, CardContent } from '@/components/ui/card';
 import { projects } from '@/lib/constants';
 import { staggerContainer, fadeInScale } from '@/lib/motion';
@@ -70,6 +70,7 @@ export default function ProjectsPage() {
           </div>
 
         </motion.div>
+        <IconCredits />
       </div>
     </div>
   );
@@ -192,13 +193,7 @@ function ProjectCard({
             <p className="mb-3 text-sm font-medium">UC Berkeley · {project.course}</p>
           )}
           <p className="text-muted-foreground mb-4 text-sm">{project.description}</p>
-          <div className="flex flex-wrap gap-2 mb-4">
-            {project.tags.map((tag: string, tagIndex: number) => (
-              <Badge key={tagIndex} variant="secondary">
-                {tag}
-              </Badge>
-            ))}
-          </div>
+          <ProjectSkills groups={project.tags} />
 
           <div className="flex gap-4">
             {project.live && (
