@@ -59,6 +59,9 @@ export function ProjectsPreview() {
 
 									<CardContent className="flex-grow p-6">
 										<h3 className="font-bold text-xl mb-2">{project.title}</h3>
+										{project.course && (
+										  <p className="mb-3 text-sm font-medium">UC Berkeley · {project.course}</p>
+										)}
 										<p className="text-muted-foreground mb-4">{project.preview_description}</p>
 										<div className="flex flex-wrap gap-2">
 											{project.tags.map((tag, tagIndex) => (

@@ -126,6 +126,7 @@
 }
 
 .card-gradient::before {
+	pointer-events: none;
 	content: '';
 	@apply absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-primary/10 opacity-0 transition-opacity duration-300;
 }

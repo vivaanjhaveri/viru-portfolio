@@ -187,6 +187,9 @@ function ProjectCard({
 
         <CardContent className="flex-grow p-6">
           <h3 className="font-bold text-xl mb-2">{project.title}</h3>
+          {project.course && (
+            <p className="mb-3 text-sm font-medium">UC Berkeley · {project.course}</p>
+          )}
           <p className="text-muted-foreground mb-4 text-sm">{project.description}</p>
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map((tag: string, tagIndex: number) => (
@@ -198,10 +201,10 @@ function ProjectCard({
 
           <div className="flex gap-4">
             {project.live && (
-              <Link href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm hover:text-primary">
+              <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm hover:text-primary">
                 Watch simulation on YouTube
                 <ExternalLink className="w-5 h-5 hover:text-primary" />
-              </Link>
+              </a>
             )}
           </div>
         </CardContent>

@@ -152,6 +152,7 @@ export type Project = {
 	live?: string;
 	id: string;
 	title: string;
+	course?: string;
 	preview_description: string;
 	description: string;
 	images: { src: string; caption: string; fullSrc?: string; results?: { phase: string; deformation: string; stress: string } }[] | string;
@@ -161,6 +162,7 @@ export type Project = {
 export const projects: Project[] = [
 	{
 		id: 'lateral-ankle-inversion-exoskeleton',
+		course: 'MECENG 239 – Robotic Locomotion',
 		title: 'Lateral Ankle Inversion Exoskeleton',
 		preview_description:
 			'Designed an adjustable ankle exoskeleton and simulated a torque controller that adapts to changes in walking speed.',
@@ -178,12 +180,13 @@ export const projects: Project[] = [
 	},
 	{
 		id: 'catch-me-if-you-can',
+		course: 'MECENG C231A – Experiential Advanced Control Design I',
 		title: 'Drone Interceptor Model Predictive Controller',
 		preview_description:
 			'Developed a quadrotor controller that predicts how an evasive drone will manoeuvre and intercepts it in MuJoCo.',
 		description:
 			'Developed and tested a model predictive controller (MPC) that adjusts four rotor thrusts to intercept a drone before it reaches its goal. In MuJoCo, the interceptor caught a target following a fixed path in 7.2 seconds and a human-piloted drone in 12.6 seconds using noisy depth measurements. Against a drone running its own MPC, the interceptor predicted how its opponent would react to pursuit. This game-theoretic approach caught a dodging target in 4.6 seconds after conventional trajectory forecasting failed.',
-		live: 'https://youtu.be/wSkkeeRsjic',
+		live: 'https://www.youtube.com/watch?v=wSkkeeRsjic',
 		images: [
 			{ src: '/images/projects/catch/pursuit.webp', caption: '<b>Quadrotor Interception in MuJoCo – Illustration</b>\n\nThe blue path traces the interceptor as it closes in on the orange target.' },
 			{ src: '/images/projects/catch/dodge.webp', caption: '<b>Predicting an Evasive Manoeuvre</b>\n\nThe target dodges the baseline controller on the left. On the right, the interceptor anticipates the dodge and captures the target in 4.6 seconds.' },
