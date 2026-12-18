@@ -161,7 +161,7 @@ export type Project = {
 export const projects: Project[] = [
 	{
 		id: 'catch-me-if-you-can',
-		title: 'Catch Me If You Can – Game-Theoretic Drone Interception',
+		title: 'Drone Interceptor Model Predictive Controller',
 		preview_description:
 			'Developed a quadrotor controller that predicts how an evasive drone will manoeuvre and intercepts it in MuJoCo.',
 		description:
