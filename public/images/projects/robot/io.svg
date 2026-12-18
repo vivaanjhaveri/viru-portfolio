@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3840" height="3228" viewBox="0 0 896 753">
+<title>ESP32-WROOM-32U connections to drivetrain, pump and roller motor drivers</title>
+<defs>
+<style>
+text{font-family:Helvetica,Arial,sans-serif;text-anchor:middle;fill:#17263c;font-weight:600}
+.w{fill:none;stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round}
+.label{font-size:14px;fill:#435770}
+</style>
+<linearGradient id="metal"><stop stop-color="#98a4b3"/><stop offset=".42" stop-color="#edf1f6"/><stop offset="1" stop-color="#abb7c4"/></linearGradient>
+<linearGradient id="gold"><stop stop-color="#efaa15"/><stop offset=".36" stop-color="#ffda46"/><stop offset="1" stop-color="#ffc52b"/></linearGradient>
+<g id="motor">
+<rect x="-58" y="45" width="116" height="12" rx="3" fill="url(#metal)"/>
+<rect x="-29" y="177" width="58" height="69" rx="5" fill="url(#metal)" stroke="#93a0b0"/>
+<path d="M-28 237H28L24 251H-24Z" fill="#344154"/>
+<path d="M-30 239H-37M30 239H37" stroke="#b77925" stroke-width="5"/>
+<rect x="-34" y="13" width="68" height="172" rx="5" fill="url(#gold)" stroke="#e6a625"/>
+<path d="M-34 146H34" stroke="#d39810" stroke-width="3"/>
+<rect x="-6" width="12" height="25" rx="2" fill="#ffcf32"/>
+<circle cy="51" r="13" fill="#efae1c"/><circle cy="51" r="7" fill="#ffdf68"/>
+<path d="M-15 205v12M15 205v12" stroke="#657489" stroke-width="4"/>
+</g>
+<g id="screw"><circle r="6.5" fill="url(#metal)" stroke="#1f4368"/><path d="M-3 3L3 -3" stroke="#425166" stroke-width="2"/></g>
+<g id="terminal"><rect x="-13" y="-10" width="28" height="40" rx="2" fill="#248ddb" stroke="#155e9c"/><use xlink:href="#screw"/><use xlink:href="#screw" y="19"/></g>
+<g id="cap"><circle r="12" fill="#202938"/><circle r="9" fill="url(#metal)"/><path d="M-6 0H6M0 -6V6" stroke="#929dae"/></g>
+<g id="driver">
+<rect x="-79" y="-78" width="158" height="156" rx="6" fill="#c53130" stroke="#952525" stroke-width="2"/>
+<g fill="#fafafa" stroke="#eca488" stroke-width="2"><circle cx="-68" cy="-67" r="6"/><circle cx="68" cy="-67" r="6"/><circle cx="-68" cy="67" r="6"/><circle cx="68" cy="67" r="6"/></g>
+<rect x="-41" y="-60" width="82" height="23" rx="2" fill="#141e2b"/>
+<path d="M-35 -76v29M-18 -76v29M0 -76v29M18 -76v29M35 -76v29" stroke="#273142" stroke-width="7"/>
+<path d="M-32 -37v16M-24 -37v16M-16 -37v16M-8 -37v16M0 -37v16M8 -37v16M16 -37v16M24 -37v16M32 -37v16" stroke="#dae0e7" stroke-width="4"/>
+<g fill="#242736"><rect x="-71" y="-49" width="18" height="35"/><rect x="53" y="-49" width="18" height="35"/><rect x="10" y="3" width="28" height="19"/><rect x="3" y="56" width="60" height="13"/></g>
+<use xlink:href="#cap" x="-24" y="14"/><use xlink:href="#cap" x="28" y="39"/>
+<use xlink:href="#terminal" x="-66" y="17"/><use xlink:href="#terminal" x="64" y="17"/>
+<rect x="-57" y="48" width="56" height="27" rx="2" fill="#248ddb"/>
+<use xlink:href="#screw" x="-47" y="61"/><use xlink:href="#screw" x="-29" y="61"/><use xlink:href="#screw" x="-11" y="61"/>
+<path d="M8 63H60" stroke="#ffcb56" stroke-width="6" stroke-dasharray="5 5"/>
+</g>
+<g id="pins"><path d="M0 0V190" stroke="#afbac7" stroke-width="8" stroke-dasharray="6 4"/><path d="M0 1V190" stroke="#182133" stroke-width="4" stroke-dasharray="4 6"/></g>
+</defs>
+<rect width="896" height="753" fill="#f8fafc"/>
+<g transform="translate(20 18)">
+<g font-size="20"><text x="207" y="30">Drivetrain Circuit</text><text x="648" y="30">Pump Circuit</text><text x="651" y="697">Roller Circuit</text><text x="176" y="665">ESP32-WROOM-32U</text></g>
+<g class="label"><text class="label" x="207" y="79">12V Motors</text><text class="label" x="648" y="79">12V Diaphragm Pumps</text><text class="label" x="651" y="644">12V Motors</text>
+<text class="label" x="207" y="133">150W Motor Driver</text><text class="label" x="648" y="143">L298N Motor Driver</text><text class="label" x="651" y="590">L298N Motor Driver</text></g>
+<use xlink:href="#motor" x="65" y="7"/><use xlink:href="#motor" x="348" y="7"/>
+<use xlink:href="#motor" x="512" y="12"/><use xlink:href="#motor" x="790" y="12"/>
+<use xlink:href="#motor" transform="translate(510 710) rotate(180)"/><use xlink:href="#motor" transform="translate(794 710) rotate(180)"/>
+<use xlink:href="#driver" x="207" y="232"/><use xlink:href="#driver" x="648" y="237"/>
+<use xlink:href="#driver" transform="translate(652 486) rotate(180)"/>
+<g font-size="13"><text x="207" y="228" style="fill:white">L298N</text><text x="648" y="233" style="fill:white">L298N</text><text x="652" y="499" style="fill:white">L298N</text></g>
+<g class="w" stroke="#202838"><path d="M102 246L128 249M286 268H385V246M475 251V273H569M727 273H827V251M473 471V450H573M731 450H831V471"/></g>
+<g class="w" stroke="#bc2833"><path d="M28 246V268H128M286 249L311 246M549 251L569 254M727 254L753 251M547 471L573 469M731 469L757 471"/></g>
+<g transform="translate(124 383)">
+<rect width="104" height="204" rx="7" fill="#243143"/>
+<use xlink:href="#pins" x="7" y="8"/><use xlink:href="#pins" x="97" y="8"/>
+<path d="M21 25V6H31V18H41V6H51V18H61V6H71V18H81V6" fill="none" stroke="#cb9e59" stroke-width="2"/>
+<rect x="20" y="26" width="64" height="68" rx="3" fill="url(#metal)"/>
+<text x="52" y="64" font-size="14">ESP32</text>
+<path d="M25 108H78M25 139H78M25 168H78" stroke="#63758b" stroke-width="4" stroke-dasharray="7 4"/>
+<rect x="34" y="117" width="36" height="16" fill="#101622"/><rect x="23" y="150" width="15" height="9" fill="#ebb24a"/>
+<rect x="39" y="181" width="26" height="25" rx="3" fill="url(#metal)"/>
+<circle cx="23" cy="189" r="6" fill="#adb8c9"/><circle cx="81" cy="189" r="6" fill="#adb8c9"/>
+</g>
+<g class="w">
+<path stroke="#178240" d="M215 295V337H55V475H131M265 295V337H282V495H221"/>
+<path stroke="#842f22" d="M235 295V347H65V465H131M255 295V347H272V475H221"/>
+<path stroke="#cd6a23" d="M225 295V357H75V455H131M245 295V357H262V465H221"/>
+<path stroke="#156ab9" d="M221 513H441V399H594V423"/>
+<path stroke="#8c3687" d="M221 503H431V389H644V423"/>
+<path stroke="#936519" d="M656 300V323H380V611H107V495H131"/>
+<path stroke="#d2ad00" d="M706 300V333H390V621H97V485H131"/>
+<path stroke="#bc2833" d="M131 399H116V375H696V300M295 375V289H286M676 300V375M696 323H738V294H727M604 423V375M624 423V375M573 427H562V375"/>
+<path stroke="#202838" d="M221 399H342V361H686V300M666 300V361M614 423V361M634 423V361"/>
+</g></g></svg>

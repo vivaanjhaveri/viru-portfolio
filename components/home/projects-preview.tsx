@@ -43,15 +43,15 @@ export function ProjectsPreview() {
 								variants={fadeInScale(index * 0.1)}
 								className="flex"
 							>
-								<Card className="flex flex-col h-full card-gradient">
+								<Card className="flex flex-col w-full h-full overflow-hidden card-gradient">
 									{/* First image only */}
 									{firstImage && (
-										<div className="relative h-80 w-full md:h-96 lg:h-[420px]">
+										<div className="relative aspect-video shrink-0 w-full bg-muted">
 											<Image
 												src={firstImage}
 												alt={project.title}
 												fill
-												className="object-cover object-top rounded-t-lg"
+												className="object-contain object-center rounded-t-lg"
 												sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 											/>
 										</div>

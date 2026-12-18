@@ -57,7 +57,7 @@ export default function ProjectsPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {projects.map((project, index) => (
               <ProjectCard
                 key={project.id}
@@ -108,11 +108,11 @@ function ProjectCard({
   // Auto-rotate carousel only when modal is closed
   useEffect(() => {
     if (!hasImages || showModal) return;
-    const interval = setInterval(() => {
+    const interval = setTimeout(() => {
       setCurrentImage((prev) => (prev + 1) % project.images.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [project.images, hasImages, showModal]);
+    }, 8000);
+    return () => clearTimeout(interval);
+  }, [project.images, hasImages, showModal, currentImage]);
 
   const nextImage = () =>
     setCurrentImage((prev) => (prev + 1) % project.images.length);
@@ -128,7 +128,7 @@ function ProjectCard({
     <motion.div ref={cardRef} variants={fadeInScale(delay)} className="flex">
       <Card className="flex flex-col h-full w-full max-w-3xl mx-auto card-gradient overflow-hidden">
         {hasImages && (
-          <div className="relative h-[620px] w-full">
+          <div className="relative aspect-video shrink-0 bg-muted w-full">
             <motion.div
               key={current?.src}
               initial={{ opacity: 0 }}
@@ -141,7 +141,7 @@ function ProjectCard({
                 alt={`${project.title} - ${currentImage + 1}`}
                 fill
                 onClick={() => setShowModal(true)}
-                className="object-cover object-top transition-all duration-500 cursor-pointer"
+                className="object-contain object-center transition-all duration-500 cursor-pointer"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />
             </motion.div>
@@ -160,7 +160,7 @@ function ProjectCard({
               <ArrowRight className="w-4 h-4" />
             </button>
 
-            <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-2 z-10">
+            <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex gap-2 z-10 rounded-full bg-black/55 px-2 py-1">
               {project.images.map((_: any, imgIndex: number) => (
                 <button
                   key={imgIndex}
@@ -175,7 +175,7 @@ function ProjectCard({
         )}
 
         <CardContent className="flex-grow p-6">
-          <h3 className="font-bold text-2xl mb-2">{project.title}</h3>
+          <h3 className="font-bold text-xl mb-2">{project.title}</h3>
           <p className="text-muted-foreground mb-4 text-sm">{project.description}</p>
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tags.map((tag: string, tagIndex: number) => (
@@ -187,7 +187,8 @@ function ProjectCard({
 
           <div className="flex gap-4">
             {project.live && (
-              <Link href={project.live} target="_blank">
+              <Link href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm hover:text-primary">
+                Watch simulation on YouTube
                 <ExternalLink className="w-5 h-5 hover:text-primary" />
               </Link>
             )}
@@ -197,13 +198,13 @@ function ProjectCard({
 
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          <div className="relative bg-background rounded-lg max-w-6xl w-full h-[80vh] flex overflow-hidden">
-            <div className="relative flex-1 h-full">
+          <div className="relative bg-background rounded-lg max-w-6xl w-full h-[85dvh] flex flex-col md:flex-row overflow-hidden">
+            <div className="relative min-h-0 min-w-0 flex-1">
               <Image
                 src={project.images[currentImage].src}
                 alt={`Modal view - ${currentImage + 1}`}
                 fill
-                className="object-contain rounded-l-lg"
+                className="object-contain object-center"
               />
 
               <button
@@ -220,8 +221,8 @@ function ProjectCard({
               </button>
             </div>
 
-            <div className="w-[300px] p-6 text-sm bg-muted text-foreground overflow-y-auto rounded-r-lg whitespace-pre-line">
-              <h4 className="font-semibold text-base mb-2">Image Caption</h4>
+            <div className="w-full max-h-[35%] shrink-0 md:max-h-none md:w-[min(32%,300px)] p-5 text-sm bg-muted text-foreground overflow-y-auto whitespace-pre-line">
+              <h4 className="font-semibold text-base md:pr-12 mb-2">Image Caption</h4>
               <p
                 dangerouslySetInnerHTML={{
                   __html:

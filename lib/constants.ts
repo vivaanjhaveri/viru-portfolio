@@ -149,6 +149,7 @@ export const experiences: Experience[] = [
 ];
 
 export type Project = {
+	live?: string;
 	id: string;
 	title: string;
 	preview_description: string;
@@ -158,7 +159,25 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-		{
+	{
+		id: 'catch-me-if-you-can',
+		title: 'Catch Me If You Can – Game-Theoretic Drone Interception',
+		preview_description:
+			'Developed a quadrotor controller that predicts how an evasive drone will manoeuvre and intercepts it in MuJoCo.',
+		description:
+			'Developed and tested a model predictive controller (MPC) that adjusts four rotor thrusts to intercept a drone before it reaches its goal. In MuJoCo, the interceptor caught a target following a fixed path in 7.2 seconds and a human-piloted drone in 12.6 seconds using noisy depth measurements. Against a drone running its own MPC, the interceptor predicted how its opponent would react to pursuit. This game-theoretic approach caught a dodging target in 4.6 seconds after conventional trajectory forecasting failed.',
+		live: 'https://youtu.be/wSkkeeRsjic',
+		images: [
+			{ src: '/images/projects/catch/pursuit.webp', caption: '<b>Quadrotor Interception in MuJoCo – Illustration</b>\n\nThe blue path traces the interceptor as it closes in on the orange target.' },
+			{ src: '/images/projects/catch/dodge.webp', caption: '<b>Predicting an Evasive Manoeuvre</b>\n\nThe target dodges the baseline controller on the left. On the right, the interceptor anticipates the dodge and captures the target in 4.6 seconds.' },
+			{ src: '/images/projects/catch/fixed.webp', caption: '<b>Fixed-Path Target</b>\n\nThe blue interceptor uses the known flight path of the orange target to plan its approach. The onboard camera shows the target from the interceptor’s perspective.' },
+			{ src: '/images/projects/catch/teleop.webp', caption: '<b>Human-Piloted Target</b>\n\nA pilot steers the target with a PS5 controller. A Kalman filter estimates its motion from noisy depth measurements.' },
+			{ src: '/images/projects/catch/forecast.webp', caption: '<b>Interception With and Without Forecasting</b>\n\nChasing the current position lets the target escape. Forecasting its motion lets the interceptor cut it off in 3.8 seconds.' },
+			{ src: '/images/projects/catch/learning.webp', caption: '<b>Learning the Opponent’s Behaviour</b>\n\nA fixed model underestimates the target’s speed. Selecting the model with the smallest recent prediction errors leads to capture in 4.0 seconds.' },
+		],
+		tags: ['MuJoCo', 'Model Predictive Control', 'Game Theory', 'Kalman Filtering']
+	},
+	{
 		id: 'formula-e-space-frame',
 		title: 'FSAE Chassis Design & Analysis',
 		preview_description:
@@ -169,8 +188,8 @@ export const projects: Project[] = [
 			{ src: '/images/projects/formulaE/finalchassis.png', caption: '<b>SolidWorks Weldment Space Frame</b>' },
 			{ src: '/images/projects/formulaE/percy.png', caption: '<b>Percy Compliance Visualised</b>' },
 			{ src: '/images/projects/formulaE/tubes.png', caption: '<b>Size A, B, C, D Compliant Tubing Placement</b>' },
-			{ src: '/images/projects/formulaE/frontfea.png', caption: '<b>Front Impact Finite Element Analysis</b>' },
-			{ src: '/images/projects/formulaE/rearfea.png', caption: '<b>Rear Impact Finite Element Analysis</b>' },
+			{ src: '/images/projects/formulaE/frontfea-4k.webp', caption: '<b>Front Impact Finite Element Analysis</b>' },
+			{ src: '/images/projects/formulaE/rearfea-4k.webp', caption: '<b>Rear Impact Finite Element Analysis</b>' },
 
 			
 		],
@@ -202,7 +221,7 @@ export const projects: Project[] = [
 		images: [
 			{ src: '/images/projects/cfd/velocity.png', caption: '<b>Airflow Velocity Distribution in Datacenter</b>' },
 			{ src: '/images/projects/cfd/pathlines.png', caption: '<b>Airflow Thermal Pathlines in Datacenter</b>\n\n<b>Blue pathlines</b> represent cold air supplied by CRAC units.\n\n<b>Green pathlines</b> indicate mixed air regions where cool and warm streams interact.\n\n<b>Yellow pathlines</b> show moderately heated air moving toward exhaust zones.\n\n<b>Red pathlines</b> represent hot exhaust air exiting from the server racks.' },
-			{ src: '/images/projects/cfd/datacenter.png', caption: '<b>Model of Datacenter</b>\n\nDesigned on SolidWorks.' },
+			{ src: '/images/projects/cfd/datacenter-4k.webp', caption: '<b>Model of Datacenter</b>\n\nDesigned on SolidWorks.' },
 			{ src: '/images/projects/cfd/cabinet.png', caption: '<b>Close-up of Server Cabinet</b>\n\nDesigned on SolidWorks.' },
 
 		],
@@ -220,7 +239,7 @@ export const projects: Project[] = [
 			{ src: '/images/projects/robot/full_assembly.png', caption: '<b>Full Assembly of Robot</b>' },
 			{ src: '/images/projects/robot/rope_rail.png', caption: '<b>Rope & Rail Guidance System</b>\n\nA motorised rope-and-rail safety gantry with a 110 mm drum and twin 24 V winch motors tether and retrieve the robot, enabling dependable climbs on pitches up to 50 °.\n\nIt also tracks the robot\'s position and follows it, keeping the rope at the most optimal positions to stop the robot from sliding.' },
 			{ src: '/images/projects/robot/circuit.png', caption: '<b>Circuit Wiring Diagram</b>\n\nDifferent voltage environments were needed for each system to ensure safe operation.\n\n24V: Drum and Rail Motors,\n\n12V: Locomotion Motors and Soap Pumps,\n\n5V: Teensy,\n\n3.3V: ESP' },
-			{ src: '/images/projects/robot/io.png', caption: '<b>IO Pin Diagram</b>' },
+			{ src: '/images/projects/robot/io-4k.webp', caption: '<b>I/O Diagram</b>\n\nIllustration of the ESP32 connections to the drivetrain, pump and roller circuits.' },
 		],
 		tags: ['SolidWorks', 'Fusion 360', 'Machine Design', 'CNC Milling', '3D Printing', 'ESP32', 'Teensy', 'Embedded Systems', 'C++', 'Soldering', 'Circuit Design'],
 	},
@@ -247,8 +266,8 @@ export const projects: Project[] = [
 			'Designed and built a 4-DOF teleoperated robotic arm capable of replicating operator motions in <300 ms with ±1 cm accuracy on a $323 budget.',
 		images: [
 			{ src: '/images/projects/arm/arm.png', caption: '<b>ARM</b>' },
-			{ src: '/images/projects/arm/base.png', caption: '<b>Base Joint Exploded View</b>' },
-			{ src: '/images/projects/arm/mcd.png', caption: '<b>Main Wiring Diagram</b>\n\nIllustrates Master-Slave configuration.\n\nPotentiometers send signals to Arduino which then send PWM signals to high torque Servo motors.' },
+			{ src: '/images/projects/arm/base-4k.webp', caption: '<b>Base Joint Exploded View</b>' },
+			{ src: '/images/projects/arm/mcd-4k.webp', caption: '<b>Main Wiring Diagram</b>\n\nIllustrates Master-Slave configuration.\n\nPotentiometers send signals to Arduino which then send PWM signals to high torque Servo motors.' },
 		],
 		tags: ['SolidWorks', 'Embedded Systems / C++', 'Soldering', 'MATLAB', '3D Printing', 'Circuit Design', 'Laser Cutting', 'Woodworking'],
 	},
@@ -273,7 +292,7 @@ export const projects: Project[] = [
 		preview_description:
 			'Illustrated my self-starter attitude by teaching myself 2D AutoCAD drafting and BIM from Revit.',
 		images: [
-			{ src: '/images/projects/dim/dim.png', caption: '<b>3D Building Model</b>' },
+			{ src: '/images/projects/dim/dim-4k.webp', caption: '<b>3D Building Model</b>' },
 			{ src: '/images/projects/dim/2d.png', caption: '<b>AutoCAD 2D Floor Plan Layout</b>\n\nDesigned and drafted a construction-ready floor plan using AutoCAD, showcasing precise room layouts, structural gridlines, and functional zoning.\n\nOrganized elements with a structured layer system and applied industry-standard hatches and lineweights for clear, professional documentation.\n\nEnsured seamless readability for construction teams through clean annotations and architectural conventions.' },
 			{ src: '/images/projects/dim/floor2.png', caption: '<b>2nd Floor View</b>\n\nVisualized a complete two-storey residential structure with integrated balconies, curtain walls, and roofing, emphasizing exterior composition and architectural massing in Revit.' },
 		],
