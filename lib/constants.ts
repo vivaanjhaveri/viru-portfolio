@@ -175,7 +175,7 @@ export const projects: Project[] = [
 			{ src: '/images/projects/catch/forecast.webp', caption: '<b>Interception With and Without Forecasting</b>\n\nChasing the current position lets the target escape. Forecasting its motion lets the interceptor cut it off in 3.8 seconds.' },
 			{ src: '/images/projects/catch/learning.webp', caption: '<b>Learning the Opponent’s Behaviour</b>\n\nA fixed model underestimates the target’s speed. Selecting the model with the smallest recent prediction errors leads to capture in 4.0 seconds.' },
 		],
-		tags: ['MuJoCo', 'Model Predictive Control', 'Game Theory', 'Kalman Filtering']
+		tags: ['Python', 'MuJoCo', 'Model Predictive Control', 'Game Theory', 'Kalman Filtering']
 	},
 	{
 		id: 'formula-e-space-frame',
