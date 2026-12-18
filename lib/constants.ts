@@ -176,7 +176,7 @@ export const projects: Project[] = [
 			{ src: '/images/projects/ankle/midstance.webp', fullSrc: '/images/projects/ankle/midstance-4k.webp', results: { phase: 'Midstance', deformation: '21.32 mm', stress: '305.0 MPa' }, caption: '<b>ANSYS FEA – Midstance</b>\n\nWith the rocker supporting the load at midstance, the revised assembly showed 21.32 mm of maximum deformation.' },
 			{ src: '/images/projects/ankle/toe-off.webp', fullSrc: '/images/projects/ankle/toe-off-4k.webp', results: { phase: 'Toe-off', deformation: '19.50 mm', stress: '449.9 MPa' }, caption: '<b>ANSYS FEA – Toe-Off</b>\n\nMaximum deformation fell to 19.50 mm at toe-off. Peak von Mises stress reached 449.9 MPa, the highest of the three cases and a priority for further design review.' },
 		],
-		tags: ['CAD', 'MATLAB', 'Simulink', 'PI Control', 'ANSYS Mechanical']
+		tags: ['SolidWorks', 'MATLAB', 'Simulink', 'PI Control', 'ANSYS Mechanical']
 	},
 	{
 		id: 'catch-me-if-you-can',
