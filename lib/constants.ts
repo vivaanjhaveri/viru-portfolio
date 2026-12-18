@@ -160,6 +160,23 @@ export type Project = {
 
 export const projects: Project[] = [
 	{
+		id: 'lateral-ankle-inversion-exoskeleton',
+		title: 'Lateral Ankle Inversion Exoskeleton',
+		preview_description:
+			'Designed an adjustable ankle exoskeleton and simulated a torque controller that adapts to changes in walking speed.',
+		description:
+			'Co-designed a powered exoskeleton to limit inward ankle rolling while allowing the foot to roll forward during a step. Modelled an adjustable shin cuff, slotted linkage and rocker foot in CAD. In Simulink, used thigh motion to estimate gait phase and command ankle torque. A PI controller with feedforward achieved a peak-normalised RMS torque error of 6.1% in simulated walking, stopping and restarting. The team also evaluated structural deformation across three stance phases in ANSYS.',
+		images: [
+			{ src: '/images/projects/ankle/cad.webp', caption: '<b>Exoskeleton CAD Assembly</b>\n\nThe cuff slides along the slotted linkage and locks in place with screws. The side view shows how the foot rests above the curved rocker plate.' },
+			{ src: '/images/projects/ankle/simulink.webp', caption: '<b>Simulink Torque Controller</b>\n\nThe controller uses thigh angle and angular velocity to estimate gait phase. It selects a reference torque from the inverse dynamics model and uses simulated motor current to estimate the torque delivered.\n\n<a class="underline" href="/images/projects/ankle/simulink.webp" target="_blank" rel="noopener noreferrer">Open full-resolution diagram</a>' },
+			{ src: '/images/projects/ankle/tracking.webp', caption: '<b>Torque Tracking at Different Walking Speeds</b>\n\nThe simulated gait sequence includes two stops and a restart. RMS torque error was 11.237 N·m, or 6.1% of peak reference torque.' },
+			{ src: '/images/projects/ankle/heel-strike.webp', caption: '<b>ANSYS FEA – Heel Strike</b>\n\nMaximum deformation reached 23.42 mm at heel strike, the largest displacement of the three simulated load cases.' },
+			{ src: '/images/projects/ankle/midstance.webp', caption: '<b>ANSYS FEA – Midstance</b>\n\nWith the rocker supporting the load at midstance, the revised assembly showed 21.32 mm of maximum deformation.' },
+			{ src: '/images/projects/ankle/toe-off.webp', caption: '<b>ANSYS FEA – Toe-Off</b>\n\nMaximum deformation fell to 19.50 mm at toe-off. Peak von Mises stress reached 449.9 MPa, the highest of the three cases and a priority for further design review.' },
+		],
+		tags: ['CAD', 'MATLAB', 'Simulink', 'PI Control', 'ANSYS Mechanical']
+	},
+	{
 		id: 'catch-me-if-you-can',
 		title: 'Drone Interceptor Model Predictive Controller',
 		preview_description:
